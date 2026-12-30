@@ -190,9 +190,7 @@ class TwitchRecorder:
                 # set oauth token if available (to skip ads)
                 auth_header = []
                 if self.auth_token and self.auth_token.strip() != "":
-                    auth_header = [
-                        "--twitch-api-header=Authorization=OAuth " + self.auth_token
-                    ]
+                    auth_header = ["--twitch-auth-token=" + self.auth_token]
 
                 # start streamlink process
                 subprocess.call(
